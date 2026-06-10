@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrega de Tarea – Validación Cédula Ecuatoriana</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Playfair Display (display) + DM Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Fondo decorativo con rayas de la bandera -->
+  <div class="bg-stripes" aria-hidden="true">
+    <div class="stripe stripe--yellow"></div>
+    <div class="stripe stripe--blue"></div>
+    <div class="stripe stripe--red"></div>
+  </div>
+
+  <main class="page-wrapper">
+
+    <!-- Encabezado con bandera SVG integrada -->
+    <header class="form-header">
+      <div class="flag" role="img" aria-label="Bandera de Ecuador">
+        <!-- Bandera Ecuador simplificada con SVG inline -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60" class="flag-svg">
+          <!-- Amarillo -->
+          <rect width="90" height="30" fill="#FFD100"/>
+          <!-- Azul -->
+          <rect y="30" width="90" height="15" fill="#003DA5"/>
+          <!-- Rojo -->
+          <rect y="45" width="90" height="15" fill="#C8102E"/>
+          <!-- Escudo simplificado (círculo central) -->
+          <ellipse cx="45" cy="30" rx="9" ry="11" fill="#FFD100" stroke="#003DA5" stroke-width="1"/>
+          <ellipse cx="45" cy="30" rx="6" ry="7.5" fill="#4DBBFF" opacity="0.7"/>
+          <line x1="45" y1="19" x2="45" y2="23" stroke="#C8102E" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="header-text">
+        <span class="header-eyebrow">República del Ecuador</span>
+        <h1 class="header-title">Registro de Entrega</h1>
+        <p class="header-subtitle">Sistema de validación de datos académicos</p>
+      </div>
+    </header>
+
+    <!-- Formulario principal -->
+    <section class="card">
+
+      <!-- Barra decorativa tricolor superior -->
+      <div class="card-tricolor" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+
+      <form id="registroForm" novalidate>
+
+        <!-- Campo: Nombre completo -->
+        <div class="field-group" id="group-nombre">
+          <label for="nombre" class="field-label">
+            <svg class="label-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z"/></svg>
+            Nombre Completo
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              class="field-input"
+              placeholder="Ej. María Fernanda López"
+              autocomplete="name"
+              required
+            />
+            <span class="input-status" id="status-nombre" aria-hidden="true"></span>
+          </div>
+          <p class="field-error" id="error-nombre" role="alert"></p>
+        </div>
+
+        <!-- Campo: Correo electrónico -->
+        <div class="field-group" id="group-correo">
+          <label for="correo" class="field-label">
+            <svg class="label-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+            Correo Electrónico
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="email"
+              id="correo"
+              name="correo"
+              class="field-input"
+              placeholder="ejemplo@correo.com"
+              autocomplete="email"
+              required
+            />
+            <span class="input-status" id="status-correo" aria-hidden="true"></span>
+          </div>
+          <p class="field-error" id="error-correo" role="alert"></p>
+        </div>
+
+        <!-- Campo: Cédula de identidad ecuatoriana -->
+        <div class="field-group" id="group-cedula">
+          <label for="cedula" class="field-label">
+            <svg class="label-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 2a1 1 0 00-1 1v1a1 1 0 002 0V3a1 1 0 00-1-1zM4 4h3a3 3 0 006 0h3a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm2.5 7a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm2.45 4a2.5 2.5 0 10-4.9 0h4.9zM12 9a1 1 0 100 2h3a1 1 0 100-2h-3zm-1 4a1 1 0 011-1h2a1 1 0 110 2h-2a1 1 0 01-1-1z" clip-rule="evenodd"/></svg>
+            Cédula de Identidad
+          </label>
+          <div class="input-wrapper">
+            <input
+              type="text"
+              id="cedula"
+              name="cedula"
+              class="field-input"
+              placeholder="0000000000"
+              maxlength="10"
+              inputmode="numeric"
+              pattern="[0-9]{10}"
+              autocomplete="off"
+              required
+            />
+            <span class="input-status" id="status-cedula" aria-hidden="true"></span>
+          </div>
+          <p class="field-hint">10 dígitos · Solo números · Validación Módulo 10</p>
+          <p class="field-error" id="error-cedula" role="alert"></p>
+        </div>
+
+        <!-- Acciones -->
+        <div class="form-actions">
+          <!-- Botón: Validar toda la información -->
+          <button type="button" id="btnValidar" class="btn btn--outline">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            Validar toda la información
+          </button>
+
+          <!-- Botón: Enviar formulario -->
+          <button type="submit" id="btnEnviar" class="btn btn--primary">
+            <svg class="btn-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z"/></svg>
+            Enviar formulario
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Banner de éxito (oculto por defecto) -->
+      <div id="successBanner" class="success-banner" hidden>
+        <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div>
+          <strong>¡Formulario enviado con éxito!</strong>
+          <p id="successMsg"></p>
+        </div>
+      </div>
+
+    </section>
+
+    <footer class="page-footer">
+      <p>Validación oficial · Módulo 10 · Ecuador &mdash; <span id="anio"></span></p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
